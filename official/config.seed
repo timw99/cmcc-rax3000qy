@@ -1,39 +1,45 @@
+
+---
+
+## 三、文件 2：official/config.seed
+
+路径：`official/config.seed`
+
+这是轨道 A 的软件包选择配置。没有加入 OpenNDS，也没有手动添加额外的 `kmod-*`。
+
+```makefile
 # ============================================================================
-# 轨道 A 种子配置：OpenWrt 官方 main (snapshot) / qualcommax / ipq50xx
-# 设备 cmcc_rax3000q (CMCC RAX3000Q / RAX3000QY)
+# 轨道 A 种子配置：OpenWrt 官方 main / qualcommax / ipq50xx
+# 设备：cmcc_rax3000q（CMCC RAX3000Q / RAX3000QY）
 #
-# ★ 铁律：只写用户态包，不写 CONFIG_PACKAGE_kmod-*
-# ★ 无线固件包由 workflow 自动探测追加，不写死
-# ★ 已去除科学上网插件及无关广告插件
+# 只配置用户态软件包，不手动添加 kmod-*。
+# 无线固件包由 build-official.yml 自动探测。
 # ============================================================================
 
-# ---------------------------------------------------------------- 系统基础
+# 系统基础
 CONFIG_PACKAGE_luci=y
 CONFIG_PACKAGE_luci-ssl-mbedtls=y
 CONFIG_PACKAGE_luci-app-firewall=y
 CONFIG_PACKAGE_luci-app-package-manager=y
 CONFIG_PACKAGE_luci-proto-ipv6=y
+CONFIG_PACKAGE_luci-proto-ppp=y
 CONFIG_PACKAGE_luci-proto-static=y
 CONFIG_PACKAGE_luci-proto-dhcp=y
-# 国内宽带通常需要 PPPoE 拨号，保留；若上级光猫拨号只用 DHCP 可删这两行
-CONFIG_PACKAGE_luci-proto-ppp=y
-CONFIG_PACKAGE_luci-i18n-ppp-zh-cn=y
 
-# ------------------------------------------------- LuCI 中文（全中文界面）
+# LuCI 中文
 CONFIG_PACKAGE_luci-i18n-base-zh-cn=y
 CONFIG_PACKAGE_luci-i18n-firewall-zh-cn=y
 CONFIG_PACKAGE_luci-i18n-package-manager-zh-cn=y
-# 删掉了 commands / opkg 的中文包（未装对应 app 或用不上）
+CONFIG_PACKAGE_luci-i18n-commands-zh-cn=y
+CONFIG_PACKAGE_luci-i18n-ppp-zh-cn=y
 
-# ------------------------------------------------------------------ 无线
+# 无线管理
 CONFIG_PACKAGE_wpad-mbedtls=y
 
-# ------------------------------------------------------- Portal 网页认证
-CONFIG_PACKAGE_opennds=y
-CONFIG_PACKAGE_libmicrohttpd-no-ssl=y
-# 需要 openNDS 的 nftset 域名白名单才保留；不需要可删，省体积
-CONFIG_PACKAGE_dnsmasq-full=y
+# IPv6 诊断
+CONFIG_PACKAGE_iputils-ping=y
+CONFIG_PACKAGE_iputils-traceroute6=y
 
-# ------------------------------------------------------------ 常用小工具
-# 精简保留排障工具；curl 可由 busybox wget 替代，已去掉
+# 常用工具
+CONFIG_PACKAGE_curl=y
 CONFIG_PACKAGE_ethtool=y
